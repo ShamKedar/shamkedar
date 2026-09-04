@@ -7,6 +7,8 @@
     --yellow: #FCBF49;
     --dark-green: #254F22;
     --mid-green: #5b7e3c;
+    --display-font: "Space Grotesk", sans-serif;
+    --body-font: "DM Sans", sans-serif;
 }
 
 body,
@@ -251,9 +253,10 @@ header nav ul li a.active {
 
 .projectHeader h1 {
     color: var(--black);
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 100;
+    font-family: var(--display-font);
+    font-weight: 600;
     font-size: 60px;
+    letter-spacing: 0;
 }
 
 .project-marquee {
@@ -306,10 +309,35 @@ header nav ul li a.active {
     flex: 0 0 360px;
     min-width: 280px;
     height: 420px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    background: #fff;
+    border: 1px solid rgba(72, 30, 20, 0.16);
+    box-shadow: 0 14px 28px rgba(72, 30, 20, 0.14);
+    background: #f7f0e4;
     transition: transform 0.35s ease, box-shadow 0.35s ease;
     isolation: isolate;
+}
+
+.project::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    background-position: center;
+    background-size: cover;
+    filter: blur(12px);
+    opacity: 0.58;
+    transform: scale(1.08);
+    z-index: 0;
+}
+
+.project.pack-my-bags::before {
+    background-image: url("assets/map.jpg");
+}
+
+.project.crop-care::before {
+    background-image: url("assets/smartAgri.jpg");
+}
+
+.project.tyre-retail-intelligence::before {
+    background-image: url("assets/PowerBi.jpg");
 }
 
 .project::after {
@@ -317,8 +345,8 @@ header nav ul li a.active {
     position: absolute;
     inset: 0;
     border-radius: 18px;
-    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.55), transparent 55%);
-    opacity: 0;
+    background: linear-gradient(145deg, rgba(255, 252, 245, 0.82), rgba(255, 252, 245, 0.36));
+    opacity: 0.75;
     transition: opacity 0.35s ease;
     z-index: 1;
     pointer-events: none;
@@ -327,20 +355,32 @@ header nav ul li a.active {
 .project:hover,
 .project:focus-within {
     transform: translateY(-8px);
-    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 24px rgba(242, 97, 63, 0.18);
+    box-shadow: 0 20px 34px rgba(72, 30, 20, 0.2), 0 0 0 2px rgba(242, 97, 63, 0.3), 0 0 26px rgba(242, 97, 63, 0.2);
 }
 
 .project:hover::after,
 .project:focus-within::after {
-    opacity: 1;
+    opacity: 0.92;
 }
 
-.project img {
+.project > h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease, filter 0.35s ease;
+    margin: 0;
+    padding: 30px;
+    box-sizing: border-box;
+    color: var(--black);
+    font-family: var(--display-font);
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    transition: filter 0.35s ease, opacity 0.35s ease;
 }
 
 .layer {
@@ -348,10 +388,10 @@ header nav ul li a.active {
     height: 0;
     opacity: 0;
     visibility: hidden;
-    background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255, 252, 245, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(242, 97, 63, 0.28);
     border-radius: 18px;
     position: absolute;
     left: 0;
@@ -362,23 +402,17 @@ header nav ul li a.active {
     justify-content: center;
     flex-direction: column;
     text-align: center;
-    font-size: 14px;
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.55;
     transition: height 0.5s ease, opacity 0.35s ease, visibility 0.35s ease;
     color: var(--black);
     padding: 20px;
     box-sizing: border-box;
 }
 
-.layer h3 {
-    font-weight: 600;
-    margin-bottom: 20px;
-    font-size: 24px;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
 .layer p {
+    max-width: 270px;
     margin: 0;
     opacity: 0;
     transform: translateY(12px);
@@ -388,11 +422,11 @@ header nav ul li a.active {
 
 .layer a {
     margin-top: 20px;
-    color: #9B3922;
+    color: var(--white);
     text-decoration: none;
     font-size: 18px;
     line-height: 60px;
-    background: rgba(255, 255, 255, 0.9);
+    background: var(--light-brown);
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -400,17 +434,11 @@ header nav ul li a.active {
     opacity: 0;
     transform: translateY(12px);
     transition: opacity 0.25s ease 0.1s, transform 0.25s ease 0.1s, background 0.25s ease;
-    box-shadow: 0 10px 20px rgba(73, 30, 20, 0.1);
+    box-shadow: 0 10px 20px rgba(73, 30, 20, 0.18);
 }
 
 .layer a:hover {
-    background: #fff;
-}
-
-.project:hover img,
-.project:focus-within img {
-    transform: scale(1.08);
-    filter: saturate(1.1) brightness(0.9);
+    background: var(--orange);
 }
 
 .project:hover .layer,
@@ -418,12 +446,17 @@ header nav ul li a.active {
     height: 100%;
     opacity: 1;
     visibility: visible;
+    z-index: 3;
 }
 
-.project:hover .layer h3,
+.project:hover > h3,
+.project:focus-within > h3 {
+    filter: blur(7px);
+    opacity: 0.2;
+}
+
 .project:hover .layer p,
 .project:hover .layer a,
-.project:focus-within .layer h3,
 .project:focus-within .layer p,
 .project:focus-within .layer a {
     opacity: 1;
@@ -652,7 +685,41 @@ form .btn2{
 
     .project-list {
         margin-top: 25px;
+        gap: 16px;
         padding: 0 20px 20px;
+    }
+
+    .project-marquee {
+        padding: 20px 0 10px;
+    }
+
+    .project {
+        flex-basis: 220px;
+        min-width: 220px;
+        height: 280px;
+        border-radius: 14px;
+    }
+
+    .project > h3 {
+        padding: 20px;
+        font-size: 28px;
+    }
+
+    .layer {
+        border-radius: 14px;
+        padding: 16px;
+        font-size: 13px;
+    }
+
+    .layer p {
+        max-width: 180px;
+    }
+
+    .layer a {
+        width: 48px;
+        height: 48px;
+        line-height: 48px;
+        font-size: 16px;
     }
 
     .container {
