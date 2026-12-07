@@ -329,15 +329,19 @@ header nav ul li a.active {
 }
 
 .project.pack-my-bags::before {
-    background-image: url("assets/map.jpg");
+    background-image: url("assets/pack_my_bags.png");
 }
 
 .project.crop-care::before {
-    background-image: url("assets/smartAgri.jpg");
+    background-image: url("assets/crop_care.png");
 }
 
 .project.tyre-retail-intelligence::before {
-    background-image: url("assets/PowerBi.jpg");
+    background-image: url("assets/tyre_retail_intelligence.png");
+}
+
+.project.ab-testing::before {
+    background-image: url("assets/ab_testing.png");
 }
 
 .project::after {
